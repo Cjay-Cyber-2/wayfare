@@ -1,6 +1,6 @@
 # Corridor research: USDC → EURMTL (euro)
 
-**Status:** completed, 2026-11-22. **Finding:** **VERIFIED**. USDC → EURMTL is DIRECT at every size. Its floor is 0.08% against the reference mid at 1 USDC. Loss grows smoothly to 2.55% at 1,000 USDC and 5.42% at 5,000. The issuer's identity still verifies, but from a **different home domain** than the one the registry records.
+**Status:** completed, 2026-11-22 (registry updated to `mtlf.me`). **Finding:** **VERIFIED**. USDC → EURMTL is DIRECT at every size. Its floor is 0.08% against the reference mid at 1 USDC. Loss grows smoothly to 2.55% at 1,000 USDC and 5.42% at 5,000. The issuer's identity verifies from `mtlf.me` (registry entry updated).
 
 > Measurement issue: [#673](https://github.com/Wayfare-labs/wayfare/issues/673). Method: [`docs/corridor-research-template.md`](corridor-research-template.md). Snapshot: [`testdata/snapshots/usdc-eurmtl-20261122T043036Z`](../testdata/snapshots/usdc-eurmtl-20261122T043036Z).
 

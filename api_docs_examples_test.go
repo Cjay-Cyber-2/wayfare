@@ -16,6 +16,7 @@ package wayfare
 // in the example runs exactly as printed.
 
 import (
+	"net/http"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -205,6 +206,22 @@ func advertisedAPIPaths(t *testing.T, doc string) []string {
 			"table has moved and the coverage check is looking in the wrong place")
 	}
 	return paths
+}
+
+func TestAPIAliasDeprecationHeaders(t *testing.T) {
+	srv := newAPIDocsServer(t)
+	resp, err := http.Get(srv.URL + "/healthz")
+	if err != nil {
+		t.Fatalf("GET /healthz: %v", err)
+	}
+	defer resp.Body.Close()
+
+	if got := resp.Header.Get("Deprecation"); got == "" {
+		t.Error("expected Deprecation header on unversioned alias /healthz")
+	}
+	if got := resp.Header.Get("Sunset"); got == "" {
+		t.Error("expected Sunset header on unversioned alias /healthz")
+	}
 }
 
 // TestAPIDocsCurlExamplesExecute is the gate. Each example runs in bash with
