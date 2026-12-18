@@ -210,7 +210,11 @@ func advertisedAPIPaths(t *testing.T, doc string) []string {
 
 func TestAPIAliasDeprecationHeaders(t *testing.T) {
 	srv := newAPIDocsServer(t)
-	resp, err := http.Get(srv.URL + "/healthz")
+	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, srv.URL+"/healthz", nil)
+	if err != nil {
+		t.Fatalf("building request: %v", err)
+	}
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatalf("GET /healthz: %v", err)
 	}
